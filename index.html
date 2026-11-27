@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verdant | Landscape Design Studio, Sydney</title>
+<meta name="description" content="Verdant is a Sydney landscape design studio.">
+<meta property="og:title" content="Verdant | Landscape Design Studio, Sydney">
+<meta property="og:description" content="Considered gardens, courtyards and outdoor living spaces in Sydney.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1F3A2E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#F6F2E9;--stone:#E8E1D1;--sand:#CFC6B0;--forest:#1F3A2E;--olive:#7C8552;--char:#2B2B28;--out:cubic-bezier(.16,1,.3,1);--io:cubic-bezier(.7,0,.2,1);--serif:'Cormorant Garamond',Georgia,serif;--sans:'Manrope',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:300 1.05rem/1.75 var(--sans);background:var(--ivory);color:var(--char);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.lock{overflow:hidden}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--olive);outline-offset:3px}
+::selection{background:var(--olive);color:#fff}
+section[id]{scroll-margin-top:0}
+.wrap{max-width:1400px;margin-inline:auto;padding-inline:clamp(1.4rem,4vw,3rem)}
+h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.02;letter-spacing:-.01em}
+h1{font-size:clamp(3.2rem,9vw,8.5rem);line-height:.95}h2{font-size:clamp(2.6rem,6vw,5.2rem)}h3{font-size:clamp(1.9rem,3vw,2.8rem)}
+em{font-style:italic}
+.eyebrow{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--olive);margin-bottom:1.6rem;font-weight:500}
+.skip{position:fixed;left:1rem;top:-4rem;background:var(--forest);color:var(--ivory);padding:.6rem 1rem;z-index:900}.skip:focus{top:1rem}
+/* motion */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.w>span{display:inline-block;transform:translateY(105%);transition:transform 1.1s var(--out);transition-delay:calc(var(--i)*60ms + var(--base,0ms))}
+.go-in .w>span{transform:none}
+[data-r]{opacity:0;transform:translateY(26px);transition:opacity .9s var(--out),transform .9s var(--out);transition-delay:var(--d,0ms)}
+[data-r].in{opacity:1;transform:none}
+.ph{position:relative;overflow:hidden;background:var(--stone);clip-path:inset(0 0 100% 0);transition:clip-path 1.2s var(--io)}
+.ph.in{clip-path:inset(0)}
+.ph>img,.ph>svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.4s var(--out)}
+.ph:hover>img,.ph:hover>svg{transform:scale(1.05)}
+/* buttons */
+.btn{position:relative;display:inline-flex;align-items:center;gap:.8rem;padding:1.05rem 1.8rem;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500;overflow:hidden;isolation:isolate;cursor:pointer;border:1px solid transparent;transition:color .5s,border-color .5s}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;transform:translateY(101%);transition:transform .6s var(--out)}
+.btn:hover::before{transform:none}
+.btn i{font-style:normal;transition:transform .4s var(--out)}.btn:hover i{transform:translate(4px,-4px)}
+.solid{background:var(--ivory);color:var(--forest)}.solid::before{background:var(--olive)}.solid:hover{color:#fff}
+.line{border-color:currentColor}.line::before{background:var(--ivory)}.line:hover{color:var(--forest);border-color:var(--ivory)}
+.dark{background:var(--forest);color:var(--ivory)}.dark::before{background:var(--olive)}
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:300;color:var(--ivory);transition:background .5s,color .5s,box-shadow .5s}
+header.sc{background:var(--ivory);color:var(--char);box-shadow:0 1px 0 rgba(43,43,40,.1)}
+header.mo{color:var(--ivory)}
+.bar{display:flex;align-items:center;justify-content:space-between;padding-block:1.3rem}
+.brand{font:400 1.55rem var(--serif);letter-spacing:.32em;text-transform:uppercase;position:relative;z-index:320}
+.dn{display:flex;gap:2.6rem}
+.dn a{position:relative;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase}
+.dn a::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--out)}
+.dn a:hover::after{transform:scaleX(1);transform-origin:left}
+.burger{display:none;position:relative;z-index:320;width:44px;height:44px;background:none;border:0;cursor:pointer;color:inherit}
+.burger i{position:absolute;left:10px;right:10px;height:1.5px;background:currentColor;transition:transform .5s var(--out),top .5s var(--out)}
+.burger i:nth-child(1){top:16px}.burger i:nth-child(2){top:26px}
+.burger[aria-expanded=true] i:nth-child(1){top:21px;transform:rotate(45deg)}.burger[aria-expanded=true] i:nth-child(2){top:21px;transform:rotate(-45deg)}
+#menu{position:fixed;inset:0;z-index:310;background:var(--forest);color:var(--ivory);display:flex;flex-direction:column;justify-content:center;padding:6rem 2rem 3rem;clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .8s var(--io),visibility 0s .8s}
+#menu.open{clip-path:inset(0);visibility:visible;transition:clip-path .8s var(--io)}
+#menu a{display:block;font:300 clamp(2.4rem,11vw,3.6rem)/1.2 var(--serif);border-bottom:1px solid rgba(246,242,233,.15);padding:.7rem 0;overflow:hidden}
+#menu a span{display:block;transform:translateY(110%);transition:transform .8s var(--out)}
+#menu.open a span{transform:none;transition-delay:calc(.25s + var(--i)*70ms)}
+#curtain{position:fixed;inset:0;z-index:800;background:var(--forest);transform:translateY(100%);pointer-events:none}
+/* hero */
+.hero{position:relative;min-height:100svh;background:var(--forest);color:var(--ivory);overflow:hidden;display:flex;align-items:flex-end}
+.hero-art{position:absolute;inset:-6% 0;opacity:0;transition:opacity 1.8s var(--out)}.hero-art.in{opacity:1}
+.hero-art>img,.hero-art>svg{width:100%;height:100%;object-fit:cover;display:block}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,38,30,.8),rgba(20,38,30,.1) 65%)}
+.hero .wrap{position:relative;z-index:2;padding-top:9rem;padding-bottom:2.4rem;width:100%}
+.hero p.lead{max-width:34rem;margin:2rem 0 2.4rem;font-size:1.15rem;color:rgba(246,242,233,.88)}
+.cta{display:flex;flex-wrap:wrap;gap:1rem}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.8rem 2rem;margin-top:4rem;padding-top:1.2rem;border-top:1px solid rgba(246,242,233,.3);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(246,242,233,.8)}
+/* sections */
+.sec{padding-block:clamp(5.5rem,11vw,10rem)}
+.about{display:grid;grid-template-columns:6fr 5fr;gap:clamp(3rem,8vw,7rem);align-items:center}
+.about .ph{aspect-ratio:4/5}.about p{max-width:34rem;margin-top:1.4rem;color:rgba(43,43,40,.8);font-size:1.1rem}
+.stone{background:var(--stone)}
+.row{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(1.5rem,4vw,4rem);align-items:center;border-top:1px solid rgba(43,43,40,.2);padding-block:3rem}
+.row .ph{grid-column:1/6;aspect-ratio:4/3}.row .tx{grid-column:7/12}
+.row:nth-child(even) .ph{grid-column:8/13;grid-row:1}.row:nth-child(even) .tx{grid-column:2/7;grid-row:1}
+.num{font:italic 300 1.4rem var(--serif);color:var(--olive)}
+.row p.d{max-width:28rem;margin-top:1.2rem;color:rgba(43,43,40,.75)}
+.feat .ph{aspect-ratio:16/9}
+.pgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:6rem clamp(1.5rem,4vw,4rem);margin-top:6rem}
+.pgrid>article:nth-child(4n+1){grid-column:span 7}.pgrid>article:nth-child(4n+2){grid-column:span 5;margin-top:7rem}
+.pgrid>article:nth-child(4n+3){grid-column:span 5}.pgrid>article:nth-child(4n+4){grid-column:span 7;margin-top:7rem}
+.pgrid>article:nth-child(4n+1) .ph,.pgrid>article:nth-child(4n+4) .ph{aspect-ratio:4/3}
+.pgrid>article:nth-child(4n+2) .ph,.pgrid>article:nth-child(4n+3) .ph{aspect-ratio:4/5}
+.cap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.2rem 1.5rem;margin-top:1.3rem}
+.cap .loc{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--olive)}.cap p{width:100%;max-width:32rem;margin-top:.4rem;color:rgba(43,43,40,.75)}
+.proc{background:var(--forest);color:var(--ivory)}.proc .eyebrow{color:var(--sand)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:3rem 2.5rem;list-style:none;margin-top:5rem}
+.steps li{border-top:1px solid rgba(246,242,233,.3);padding-top:1.5rem}
+.steps b{display:block;font:italic 300 4.2rem/1 var(--serif);color:var(--sand);font-weight:300}.steps h3{font-size:1.7rem;margin:1.4rem 0 .6rem}.steps p{color:rgba(246,242,233,.75);font-size:.95rem}
+.why{display:grid;grid-template-columns:1fr 1fr;gap:0 5rem;margin-top:5rem}
+.why>div{display:grid;grid-template-columns:3.5rem 1fr;border-top:1px solid rgba(43,43,40,.2);padding-block:2.2rem}
+.why span{font:italic 300 1.5rem var(--serif);color:var(--olive)}.why h3{font-size:2rem}.why p{margin-top:.5rem;max-width:26rem;color:rgba(43,43,40,.75)}
+.quotes{display:grid;grid-template-columns:1fr 1fr;gap:4rem}
+blockquote{font:300 clamp(1.7rem,3vw,2.5rem)/1.3 var(--serif)}cite{display:block;margin-top:1.5rem;font-style:normal;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--olive)}
+.contact{display:grid;grid-template-columns:5fr 7fr;gap:clamp(3rem,7vw,6rem)}
+.info{margin-top:2.5rem;display:grid;gap:1.4rem;color:rgba(43,43,40,.85)}
+.info a{text-decoration:underline;text-underline-offset:4px}
+.hrs div{display:flex;justify-content:space-between;gap:1.5rem;border-bottom:1px solid rgba(43,43,40,.15);padding:.5rem 0;font-size:.9rem}
+form{display:grid;grid-template-columns:1fr 1fr;gap:.6rem 2.5rem}.full{grid-column:1/-1}
+label{display:block;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--olive);font-weight:500}
+.fld{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(43,43,40,.3);padding:.8rem 0;border-radius:0;transition:border-color .3s}
+.fld:focus{outline:0;border-color:var(--forest)}.fld[aria-invalid=true]{border-color:#a4452c}textarea.fld{resize:vertical;min-height:120px}
+.err{min-height:1.4em;font-size:.82rem;color:#a4452c}
+.done{border:1px solid rgba(43,43,40,.2);padding:3rem}.done h3{margin:1rem 0}.done p{max-width:30rem;color:rgba(43,43,40,.75);margin-bottom:2rem}
+.fnote{font-size:.85rem;color:rgba(43,43,40,.65);margin-top:1rem}
+footer{background:var(--char);color:var(--ivory);padding-block:5rem 2rem}
+.fg{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:3rem}
+footer h4{font:500 .7rem var(--sans);letter-spacing:.25em;text-transform:uppercase;color:var(--sand);margin-bottom:1.1rem}
+footer ul{list-style:none;display:grid;gap:.45rem;font-size:.9rem;color:rgba(246,242,233,.8)}footer a:hover{color:var(--sand)}
+.legal{margin-top:4rem;padding-top:1.4rem;border-top:1px solid rgba(246,242,233,.15);font-size:.75rem;color:rgba(246,242,233,.5)}
+@media(max-width:980px){.dn{display:none}.burger{display:block}.about,.contact,.quotes,.why{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.fg{grid-template-columns:1fr 1fr}
+.row .ph,.row:nth-child(even) .ph{grid-column:1/-1;grid-row:auto}.row .tx,.row:nth-child(even) .tx{grid-column:1/-1;grid-row:auto}
+.pgrid>article{grid-column:1/-1!important;margin-top:0!important}.pgrid{gap:4rem}}
+@media(max-width:620px){.steps,form,.fg{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation:none!important}
+.w>span,[data-r]{transform:none;opacity:1}.ph{clip-path:none}.hero-art{opacity:1}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div id="curtain" aria-hidden="true"></div>
+
+<header id="hdr"><div class="wrap bar">
+<a class="brand" id="brand" href="#top" data-go></a>
+<nav class="dn" aria-label="Primary"><a href="#projects" data-go>Work</a><a href="#services" data-go>Services</a><a href="#about" data-go>About</a><a href="#process" data-go>Process</a><a href="#contact" data-go>Contact</a></nav>
+<button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i><i></i></button>
+</div></header>
+<div id="menu" aria-hidden="true">
+<a href="#projects" data-go><span style="--i:0">Work</span></a><a href="#services" data-go><span style="--i:1">Services</span></a><a href="#about" data-go><span style="--i:2">About</span></a><a href="#process" data-go><span style="--i:3">Process</span></a><a href="#contact" data-go><span style="--i:4">Contact</span></a>
+</div>
+
+<main id="main">
+<section class="hero" id="top">
+<div class="hero-art" id="heroArt" data-par></div>
+<div class="wrap">
+<h1 id="hTitle" data-split style="--base:300ms"></h1>
+<p class="lead" id="hDesc" data-r style="--d:900ms"></p>
+<div class="cta" data-r style="--d:1100ms"><a class="btn solid" id="cta1" href="#projects" data-go></a><a class="btn line" id="cta2" href="#contact" data-go></a></div>
+<div class="meta" id="meta" data-r style="--d:1300ms"></div>
+</div></section>
+
+<section class="sec" id="about"><div class="wrap about">
+<div><p class="eyebrow" id="aEye" data-r></p><h2 id="aTitle" data-split></h2><div id="aText" data-r></div></div>
+<div class="ph" id="aImg"></div></div></section>
+
+<section class="sec stone" id="services"><div class="wrap">
+<p class="eyebrow" data-r>Services</p><h2 data-split style="margin-bottom:5rem;max-width:44rem">What we <em>design</em> and build.</h2>
+<div id="svc"></div></div></section>
+
+<section class="sec" id="projects"><div class="wrap">
+<p class="eyebrow" data-r>Selected projects</p><h2 data-split style="max-width:44rem">Recent <em>gardens</em> and outdoor rooms.</h2>
+<div id="prj"></div></div></section>
+
+<section class="sec proc" id="process"><div class="wrap">
+<p class="eyebrow" data-r>Our process</p><h2 data-split style="max-width:44rem">From first visit to <em>final handover</em>.</h2>
+<ol class="steps" id="steps"></ol></div></section>
+
+<section class="sec" id="why"><div class="wrap">
+<p class="eyebrow" data-r>Why Verdant</p><h2 data-split style="max-width:44rem">The difference is in the <em>detail</em>.</h2>
+<div class="why" id="whyl"></div></div></section>
+
+<section class="sec stone" aria-label="Client testimonials"><div class="wrap quotes" id="tst"></div></section>
+
+<section class="sec" id="contact"><div class="wrap contact">
+<div><p class="eyebrow" data-r>Start a project</p><h2 data-split>Tell us about your <em>space</em>.</h2><div class="info" id="info" data-r></div></div>
+<div id="formWrap" data-r></div></div></section>
+</main>
+
+<footer><div class="wrap"><div class="fg" id="fg"></div><p class="legal" id="legal"></p></div></footer>
+
+<script type="application/json" id="content">
+{
+  "business": { "name": "Verdant", "descriptor": "Landscape Design Studio", "location": "Sydney, NSW" },
+  "seo": { "title": "Verdant | Premium Landscape Design & Outdoor Living, Sydney", "description": "Verdant is a Sydney landscape design studio creating considered gardens, courtyards, outdoor living spaces and poolside landscapes." },
+  "hero": { "headline": "Outdoor spaces, *thoughtfully* transformed.", "description": "A Sydney landscape design studio shaping gardens and outdoor rooms with restraint, quality materials and planting that gets better with time.", "image": "", "imageAlt": "Landscaped garden with layered planting at golden hour", "primaryCta": "Explore our work", "secondaryCta": "Start a project" },
+  "about": { "eyebrow": "The studio", "title": "Landscapes designed like *architecture*, planted like a garden.", "paragraphs": ["Verdant is a design-led landscape studio working across Sydney’s harbour, coastal and northern suburbs. We treat the garden as an extension of the home, with the same attention to proportion, light and material.", "Every project begins with listening. We study the architecture, the site and the way you live, then design spaces that feel inevitable once they are built."], "image": "", "imageAlt": "Designers reviewing a landscape plan on site" },
+  "services": [
+    { "title": "Landscape Design", "description": "Complete masterplans that resolve levels, access, materials and planting into one considered whole.", "image": "", "imageAlt": "Landscape masterplan drawing" },
+    { "title": "Garden Design", "description": "Layered, seasonal planting schemes chosen for Sydney’s climate, soil and light.", "image": "", "imageAlt": "Layered garden planting" },
+    { "title": "Outdoor Living Spaces", "description": "Terraces, pergolas, kitchens and fireplaces designed for long, easy afternoons outside.", "image": "", "imageAlt": "Covered outdoor terrace" },
+    { "title": "Poolside Landscaping", "description": "Paving, planting and privacy that make a pool feel part of the garden.", "image": "", "imageAlt": "Pool surrounded by stone and planting" },
+    { "title": "Garden Renovations", "description": "Reworking tired gardens by keeping what is good and rebuilding what is not.", "image": "", "imageAlt": "Renovated garden with stone steps" },
+    { "title": "Planting and Installation", "description": "Skilled installation of trees, hedging and gardens, with an establishment plan to follow.", "image": "", "imageAlt": "Crew planting a mature tree" }
+  ],
+  "projects": [
+    { "title": "Modern Courtyard", "location": "Paddington, NSW", "description": "A compact courtyard of honed stone, a single sculptural tree and soft shade planting.", "image": "", "imageAlt": "Modern courtyard with a single tree" },
+    { "title": "Coastal Garden", "location": "Palm Beach, NSW", "description": "Salt-tolerant planting and weathered timber, designed to belong to the headland.", "image": "", "imageAlt": "Coastal garden with grasses and timber" },
+    { "title": "Contemporary Family Garden", "location": "Mosman, NSW", "description": "Generous lawn, productive beds and a deck that grows with the family.", "image": "", "imageAlt": "Family garden with lawn and deck" },
+    { "title": "Outdoor Entertaining", "location": "Castlecrag, NSW", "description": "A sheltered kitchen and fire terrace for year-round gatherings.", "image": "", "imageAlt": "Outdoor kitchen and fire terrace" },
+    { "title": "Architectural Poolside", "location": "Vaucluse, NSW", "description": "Clean lines, a black-bottom pool and sculptural planting framing harbour glimpses.", "image": "", "imageAlt": "Architectural pool with clipped hedging" }
+  ],
+  "process": [
+    { "title": "Initial Consultation", "description": "We visit your site, listen to your brief and agree scope and budget." },
+    { "title": "Design and Planning", "description": "Concept, detailed drawings and planting plans, refined with you." },
+    { "title": "Construction and Installation", "description": "Our trusted craftspeople build to the drawings, with regular site updates." },
+    { "title": "Final Handover", "description": "A walk-through, a care guide and an establishment plan for the first year." }
+  ],
+  "why": [
+    { "title": "Design attention", "description": "Proportion, sightlines and detail are resolved on paper before anything is built." },
+    { "title": "Quality materials", "description": "Natural stone, durable timbers and honest finishes selected to age well." },
+    { "title": "Considered planting", "description": "Species chosen for site, season and longevity, never as an afterthought." },
+    { "title": "Personalised service", "description": "One lead designer from first visit to handover." }
+  ],
+  "testimonials": [
+    { "quote": "Verdant understood our house better than we did. The garden feels like it has always been here.", "name": "Sample Client", "suburb": "Mosman" },
+    { "quote": "Calm, precise and beautifully organised from first meeting to handover.", "name": "Sample Client", "suburb": "Paddington" }
+  ],
+  "contact": {
+    "email": "studio@verdant.example", "phone": "(02) 0000 0000", "address": "Studio address placeholder, Surry Hills NSW",
+    "hours": [ { "days": "Monday to Friday", "time": "8:30am to 5:30pm" }, { "days": "Saturday", "time": "By appointment" }, { "days": "Sunday", "time": "Closed" } ],
+    "serviceAreas": ["Eastern Suburbs", "Lower North Shore", "Northern Beaches", "Inner West", "Hills District"],
+    "formEndpoint": "",
+    "social": [ { "label": "Instagram", "url": "https://www.instagram.com/" }, { "label": "Pinterest", "url": "https://www.pinterest.com.au/" }, { "label": "Houzz", "url": "https://www.houzz.com.au/" } ]
+  }
+}
+</script>
+
+<script>
+(async()=>{
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const em=s=>esc(s).replace(/\*(.+?)\*/g,'<em>$1</em>');
+const pad=i=>String(i+1).padStart(2,'0');
+
+/* content: CMS file first, embedded copy as fallback */
+let D;
+try{const r=await fetch('content/site.json',{cache:'no-cache'});if(!r.ok)throw 0;D=await r.json()}catch{D=JSON.parse($('#content').textContent)}
+const B=D.business,C=D.contact;
+
+/* generated landscape artwork, used until a photo is uploaded */
+const pal=[['#d9e0cc','#a9b88a','#6f8a5a','#3b5e48','#1f3a2e'],['#efe3cf','#d3bc92','#9c9158','#5d7240','#27402f'],['#dde4de','#b0c2b4','#789a86','#456b5a','#1f3a2e'],['#f1e6d2','#d9c29a','#a39363','#657a45','#2a4331']];
+function art(n,alt){
+  const p=pal[n%4];let s=n*7919+13;const r=()=>(s=(s*9301+49297)%233280)/233280;
+  let g=`<rect width="800" height="600" fill="${p[0]}"/><circle cx="${150+r()*500}" cy="${120+r()*60}" r="${40+r()*25}" fill="#fff" opacity=".45"/>`;
+  [0,1,2,3].forEach(i=>{const y=270+i*75;
+    g+=`<path d="M0 ${y}C200 ${y-70+r()*40} 400 ${y+40*r()} 600 ${y-40*r()}S780 ${y-20} 800 ${y}V600H0Z" fill="${p[i+1]}"/>`;
+    if(i==2)for(let k=0;k<7;k++){const x=40+r()*720;g+=`<path d="M${x} ${y+30}v-26" stroke="${p[4]}" stroke-width="3"/><ellipse cx="${x}" cy="${y-8}" rx="${10+r()*10}" ry="${20+r()*14}" fill="${p[4]}"/>`}});
+  return `<svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(alt)}">${g}</svg>`;
+}
+const photo=(src,alt,n)=>src?`<img src="${esc(String(src).replace(/^\//,''))}" alt="${esc(alt)}" loading="lazy" data-n="${n}">`:art(n,alt);
+
+/* render */
+document.title=D.seo.title;$('meta[name=description]').content=D.seo.description;
+$('meta[property="og:title"]').content=D.seo.title;$('meta[property="og:description"]').content=D.seo.description;
+const ld=document.createElement('script');ld.type='application/ld+json';
+ld.textContent=JSON.stringify({'@context':'https://schema.org','@type':'HomeAndConstructionBusiness',name:B.name,description:D.seo.description,telephone:C.phone,email:C.email,address:C.address,areaServed:C.serviceAreas});document.head.append(ld);
+$('#brand').textContent=B.name;$('#brand').setAttribute('aria-label',B.name+' home');
+const H=D.hero;
+$('#hTitle').innerHTML=em(H.headline);$('#hDesc').textContent=H.description;$('#cta1').innerHTML=esc(H.primaryCta)+' <i>↓</i>';$('#cta2').innerHTML=esc(H.secondaryCta)+' <i>↗</i>';
+$('#heroArt').innerHTML=photo(H.image,H.imageAlt,0);
+$('#meta').innerHTML=`<span>${esc(B.descriptor)}</span><span>${esc(B.location)}</span><span>${esc(C.hours[0]?.days)} · ${esc(C.hours[0]?.time)}</span>`;
+const A=D.about;
+$('#aEye').textContent=A.eyebrow;$('#aTitle').innerHTML=em(A.title);$('#aText').innerHTML=A.paragraphs.map(p=>`<p>${esc(p)}</p>`).join('');$('#aImg').innerHTML=photo(A.image,A.imageAlt,1);
+$('#svc').innerHTML=D.services.map((s,i)=>`<article class="row"><div class="ph">${photo(s.image,s.imageAlt,i+2)}</div><div class="tx" data-r><p class="num">${pad(i)}</p><h3>${esc(s.title)}</h3><p class="d">${esc(s.description)}</p></div></article>`).join('');
+const cap=p=>`<div class="cap" data-r><h3>${esc(p.title)}</h3><span class="loc">${esc(p.location)}</span><p>${esc(p.description)}</p></div>`;
+const [f,...rest]=D.projects;
+$('#prj').innerHTML=(f?`<article class="feat" style="margin-top:5rem"><div class="ph">${photo(f.image,f.imageAlt,3)}</div>${cap(f)}</article>`:'')+`<div class="pgrid">${rest.map((p,i)=>`<article><div class="ph">${photo(p.image,p.imageAlt,i+4)}</div>${cap(p)}</article>`).join('')}</div>`;
+$('#steps').innerHTML=D.process.map((s,i)=>`<li data-r style="--d:${i*100}ms"><b>${pad(i)}</b><h3>${esc(s.title)}</h3><p>${esc(s.description)}</p></li>`).join('');
+$('#whyl').innerHTML=D.why.map((w,i)=>`<div data-r style="--d:${i%2*100}ms"><span>${pad(i)}</span><div><h3>${esc(w.title)}</h3><p>${esc(w.description)}</p></div></div>`).join('');
+$('#tst').innerHTML=D.testimonials.map((t,i)=>`<figure data-r style="--d:${i*100}ms"><blockquote>“${esc(t.quote)}”</blockquote><cite>${esc(t.name)}, ${esc(t.suburb)}</cite></figure>`).join('');
+$('#info').innerHTML=`<p><a href="mailto:${esc(C.email)}">${esc(C.email)}</a><br><a href="tel:${esc(C.phone.replace(/[^\d+]/g,''))}">${esc(C.phone)}</a></p><p>${esc(C.address)}</p><div class="hrs">${C.hours.map(h=>`<div><span>${esc(h.days)}</span><span>${esc(h.time)}</span></div>`).join('')}</div>`;
+$('#fg').innerHTML=`<div><p class="brand" style="font-size:1.6rem">${esc(B.name)}</p><p style="margin-top:1rem;font-size:.9rem;opacity:.6">${esc(B.descriptor)}<br>${esc(B.location)}</p></div>
+<nav aria-label="Footer"><h4>Navigate</h4><ul><li><a href="#projects" data-go>Work</a></li><li><a href="#services" data-go>Services</a></li><li><a href="#about" data-go>About</a></li><li><a href="#process" data-go>Process</a></li><li><a href="#contact" data-go>Contact</a></li></ul></nav>
+<div><h4>Service areas</h4><ul>${C.serviceAreas.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></div>
+<div><h4>Contact</h4><ul><li>${esc(C.email)}</li><li>${esc(C.phone)}</li>${C.social.filter(s=>/^https?:\/\//.test(s.url)).map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)} ↗</a></li>`).join('')}</ul></div>`;
+$('#legal').textContent=`© ${new Date().getFullYear()} ${B.name}. Fictional demo business.`;
+$$('img[data-n]').forEach(i=>{const f=()=>{i.outerHTML=art(+i.dataset.n,i.alt)};i.addEventListener('error',f);if(i.complete&&!i.naturalWidth)f()});
+
+/* form */
+const types=[...D.services.map(s=>s.title),'Something else'];
+const fields=[['name','Name','text','name'],['email','Email','email','email'],['phone','Phone (optional)','tel','tel'],['suburb','Suburb','text','']];
+function formHTML(){return `<form id="form" novalidate>${fields.map(([k,l,t,a])=>`<div><label for="f-${k}">${l}</label><input class="fld" id="f-${k}" name="${k}" type="${t}" ${a?`autocomplete="${a}"`:''} aria-describedby="e-${k}"><p class="err" id="e-${k}"></p></div>`).join('')}
+<div class="full"><label for="f-type">Project type</label><select class="fld" id="f-type" name="type" aria-describedby="e-type"><option value="">Select…</option>${types.map(t=>`<option>${esc(t)}</option>`).join('')}</select><p class="err" id="e-type"></p></div>
+<div class="full"><label for="f-message">Project description</label><textarea class="fld" id="f-message" name="message" aria-describedby="e-message"></textarea><p class="err" id="e-message"></p></div>
+<div class="full"><button class="btn dark" type="submit">Send enquiry <i>↗</i></button><p class="fnote" id="fstatus" role="status">${C.formEndpoint?'':'This form opens your email app with your details pre-filled. Nothing is stored or sent by this website.'}</p></div></form>`}
+const R={name:v=>v.trim().length>1||'Please enter your name.',email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())||'Enter a valid email address.',phone:v=>!v.trim()||/^(\+?61|0)[\d\s()-]{8,14}$/.test(v.trim())||'Enter a valid Australian phone number.',suburb:v=>!!v.trim()||'Please tell us your suburb.',type:v=>!!v||'Please choose a project type.',message:v=>v.trim().length>=10||'Please add a little more detail (10+ characters).'};
+function mountForm(){
+  $('#formWrap').innerHTML=formHTML();const form=$('#form'),st=$('#fstatus');
+  const chk=k=>{const el=form.elements[k],r=R[k](el.value);el.setAttribute('aria-invalid',r!==true);$('#e-'+k).textContent=r===true?'':r;return r===true};
+  Object.keys(R).forEach(k=>{form.elements[k].addEventListener('blur',()=>chk(k));form.elements[k].addEventListener('input',()=>{if(form.elements[k].getAttribute('aria-invalid')==='true')chk(k)})});
+  const done=(h,p)=>{$('#formWrap').innerHTML=`<div class="done" role="status"><h3>${h}</h3><p>${p}</p><button class="btn dark" id="again">Write another enquiry</button></div>`;$('#again').onclick=mountForm};
+  form.addEventListener('submit',async e=>{e.preventDefault();
+    const bad=Object.keys(R).filter(k=>!chk(k));if(bad.length){form.elements[bad[0]].focus();return}
+    const d=Object.fromEntries(new FormData(form));
+    if(C.formEndpoint){st.textContent='Sending…';
+      try{const r=await fetch(C.formEndpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});if(!r.ok)throw 0;done('Thank you. Your enquiry has been sent.','We will be in touch shortly.')}
+      catch{st.textContent='Sorry, that did not send. Please email '+C.email+' directly.'}return}
+    location.href=`mailto:${C.email}?subject=${encodeURIComponent('Project enquiry: '+d.type)}&body=${encodeURIComponent(`Name: ${d.name}\nEmail: ${d.email}\nPhone: ${d.phone||'-'}\nProject: ${d.type}\nSuburb: ${d.suburb}\n\n${d.message}`)}`;
+    done('Your email draft is ready.','Your email app should have opened with your details. Nothing is sent by this website itself, so please press Send in your email app.')});
+}
+mountForm();
+
+/* split headings into masked words */
+function split(el){let i=0;const label=el.textContent.trim(),out=document.createDocumentFragment();
+  const word=t=>{const o=document.createElement('span');o.className='w';o.setAttribute('aria-hidden','true');const s=document.createElement('span');s.textContent=t;s.style.setProperty('--i',i++);o.append(s);return o};
+  const words=(x,t)=>x.split(/(\s+)/).forEach(p=>p.trim()?t.append(word(p)):t.append(p));
+  el.childNodes.forEach(n=>{if(n.nodeType===3)words(n.textContent,out);else{const c=n.cloneNode(false);words(n.textContent,c);out.append(c)}});
+  el.replaceChildren(out);el.setAttribute('aria-label',label)}
+$$('[data-split]').forEach(split);
+
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add(e.target.hasAttribute('data-split')?'go-in':'in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+$$('[data-split],[data-r],.ph').forEach(el=>io.observe(el));
+requestAnimationFrame(()=>{$('#heroArt').classList.add('in');$('#hTitle').classList.add('go-in');$$('.hero [data-r]').forEach(e=>e.classList.add('in'))});
+
+/* header, hero parallax */
+const hdr=$('#hdr'),art0=$('#heroArt'),hero=$('.hero');let tk=false;
+const onS=()=>{const y=scrollY;hdr.classList.toggle('sc',y>hero.offsetHeight-90);if(!rm&&y<innerHeight*1.2)art0.style.transform=`translateY(${y*.18}px)`;tk=false};
+addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(onS)}},{passive:true});onS();
+
+/* mobile menu */
+const burger=$('#burger'),menu=$('#menu');
+const setMenu=o=>{burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Close menu':'Open menu');menu.classList.toggle('open',o);menu.setAttribute('aria-hidden',!o);hdr.classList.toggle('mo',o);document.body.classList.toggle('lock',o);$$('a',menu).forEach(a=>a.tabIndex=o?0:-1)};
+setMenu(false);burger.onclick=()=>setMenu(burger.getAttribute('aria-expanded')!=='true');
+addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){setMenu(false);burger.focus()}});
+addEventListener('resize',()=>{if(innerWidth>980&&menu.classList.contains('open'))setMenu(false)});
+
+/* curtain transition between sections */
+const cur=$('#curtain');let busy=false;
+function go(id){const el=id==='#top'?document.body:$(id);if(!el)return;
+  const jump=()=>{const h=document.documentElement;h.style.scrollBehavior='auto';scrollTo(0,id==='#top'?0:el.getBoundingClientRect().top+scrollY);h.style.scrollBehavior='';history.pushState(null,'',id);el.tabIndex=-1;el.focus({preventScroll:true})};
+  if(rm){jump();return}if(busy)return;busy=true;
+  const o={duration:600,easing:'cubic-bezier(.7,0,.2,1)',fill:'forwards'};
+  cur.animate([{transform:'translateY(100%)'},{transform:'translateY(0)'}],o).finished.then(()=>{jump();return new Promise(r=>setTimeout(r,100))})
+  .then(()=>cur.animate([{transform:'translateY(0)'},{transform:'translateY(-100%)'}],o).finished).then(()=>{cur.getAnimations().forEach(a=>a.cancel());busy=false})}
+$$('a[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const id=a.getAttribute('href');if(menu.classList.contains('open')){setMenu(false);setTimeout(()=>go(id),350)}else go(id)}));
+})();
+</script>
+</body>
+</html>
