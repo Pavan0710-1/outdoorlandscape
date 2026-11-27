@@ -1,0 +1,107 @@
+media:
+  input: media
+  output: /media
+
+content:
+  - name: site
+    label: Website content
+    type: file
+    path: content/site.json
+    format: json
+    fields:
+      - name: business
+        label: Business
+        type: object
+        fields:
+          - { name: name, label: Business name, type: string }
+          - { name: descriptor, label: Descriptor, type: string }
+          - { name: location, label: Location, type: string }
+      - name: seo
+        label: SEO
+        type: object
+        fields:
+          - { name: title, label: Page title, type: string }
+          - { name: description, label: Meta description, type: text }
+      - name: hero
+        label: Homepage hero
+        type: object
+        fields:
+          - { name: headline, label: Headline (wrap a word in *stars* for italic), type: string }
+          - { name: description, label: Description, type: text }
+          - { name: image, label: Hero image, type: image }
+          - { name: imageAlt, label: Image description, type: string }
+          - { name: primaryCta, label: Primary button, type: string }
+          - { name: secondaryCta, label: Secondary button, type: string }
+      - name: about
+        label: About
+        type: object
+        fields:
+          - { name: eyebrow, label: Small heading, type: string }
+          - { name: title, label: Heading (*stars* for italic), type: string }
+          - { name: paragraphs, label: Paragraphs, type: text, list: true }
+          - { name: image, label: Image, type: image }
+          - { name: imageAlt, label: Image description, type: string }
+      - name: services
+        label: Services
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: description, label: Description, type: text }
+          - { name: image, label: Image, type: image }
+          - { name: imageAlt, label: Image description, type: string }
+      - name: projects
+        label: Projects
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: location, label: Location, type: string }
+          - { name: description, label: Description, type: text }
+          - { name: image, label: Image, type: image }
+          - { name: imageAlt, label: Image description, type: string }
+      - name: process
+        label: Process steps
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: description, label: Description, type: text }
+      - name: why
+        label: Why Verdant
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: description, label: Description, type: text }
+      - name: testimonials
+        label: Testimonials
+        type: object
+        list: true
+        fields:
+          - { name: quote, label: Quote, type: text }
+          - { name: name, label: Name, type: string }
+          - { name: suburb, label: Suburb, type: string }
+      - name: contact
+        label: Contact and footer
+        type: object
+        fields:
+          - { name: email, label: Email, type: string }
+          - { name: phone, label: Phone, type: string }
+          - { name: address, label: Address, type: string }
+          - name: hours
+            label: Opening hours
+            type: object
+            list: true
+            fields:
+              - { name: days, label: Days, type: string }
+              - { name: time, label: Hours, type: string }
+          - { name: serviceAreas, label: Service areas, type: string, list: true }
+          - { name: formEndpoint, label: Form endpoint URL (optional, e.g. Formspree), type: string }
+          - name: social
+            label: Social links
+            type: object
+            list: true
+            fields:
+              - { name: label, label: Label, type: string }
+              - { name: url, label: URL, type: string }
